@@ -86,10 +86,17 @@ export function ScrollFrameHero() {
   const [loadPercent, setLoadPercent] = useState(0);
   const [isPreloaded, setIsPreloaded] = useState(false);
   const [activeScene, setActiveScene] = useState(0);
+  const [forceMotion, setForceMotion] = useState(false);
 
   const mounted = useMounted();
   const prefersReducedMotion = useReducedMotion();
-  const showReducedMotion = mounted && prefersReducedMotion;
+  // Respect the OS-level "reduce motion" preference by default — some users
+  // rely on it for genuine motion sensitivity. But don't strand everyone else
+  // who happens to have it toggled on for unrelated reasons (battery saving,
+  // a default they never noticed): the fallback below offers an explicit,
+  // one-tap opt-in to the full experience instead of silently overriding
+  // their setting.
+  const showReducedMotion = mounted && prefersReducedMotion && !forceMotion;
 
   useEffect(() => {
     if (showReducedMotion) return;
@@ -297,6 +304,12 @@ export function ScrollFrameHero() {
               See the Science
             </Button>
           </div>
+          <button
+            onClick={() => setForceMotion(true)}
+            className="mt-6 cursor-pointer text-xs font-medium text-on-obsidian-soft underline underline-offset-4 hover:text-on-obsidian"
+          >
+            Your device has motion reduced — play the animated experience anyway
+          </button>
         </div>
       </section>
     );
