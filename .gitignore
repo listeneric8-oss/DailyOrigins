@@ -36,6 +36,14 @@ yarn-error.log*
 # vercel
 .vercel
 
+# prisma
+/prisma/dev.db
+/prisma/dev.db-journal
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# reference-only source artwork, not used by the site at runtime
+/public/IMG_0728.jpg
+/public/IMG_0729.jpg
