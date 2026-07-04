@@ -279,7 +279,7 @@ export function ScrollFrameHero() {
 
   if (showReducedMotion) {
     return (
-      <section className="relative flex min-h-[85vh] flex-col items-center justify-center overflow-hidden bg-obsidian px-6 py-24 text-center">
+      <section className="relative flex min-h-screen flex-col items-center justify-center bg-obsidian px-6 py-16 text-center">
         <Image
           src={`${folderPath}${String(endFrame).padStart(4, "0")}${extension}`}
           alt="Off Sugar, 250g pack, by Daily Origins"
